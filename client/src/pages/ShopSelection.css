@@ -1,0 +1,542 @@
+/*
+ * Select Shop page — premium automotive showroom theme.
+ * Every rule is scoped under .ss-root so nothing leaks into other pages.
+ * Two-class selectors intentionally out-rank the single-class Tailwind
+ * utilities baked into the shared Card/Button components.
+ */
+
+.ss-root {
+  --ss-navy-950: #040a18;
+  --ss-navy-900: #08132b;
+  --ss-navy-800: #0e1d3d;
+  --ss-gold: #f5b72a;
+  --ss-gold-rgb: 245, 183, 42;
+  --ss-blue: #087bff;
+  --ss-blue-rgb: 8, 123, 255;
+  --ss-headlight-rgb: 0, 184, 255;
+  --ss-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #ffffff;
+  background:
+    radial-gradient(70% 60% at 78% 50%, rgba(28, 64, 130, 0.45), transparent 70%),
+    radial-gradient(50% 50% at 0% 0%, rgba(20, 44, 96, 0.5), transparent 70%),
+    linear-gradient(135deg, var(--ss-navy-900) 0%, var(--ss-navy-950) 55%, #020612 100%);
+}
+
+/* ---------- Golden corner light streaks ---------- */
+
+.ss-root .ss-gold {
+  position: absolute;
+  z-index: 0;
+  height: 4px;
+  width: 46vw;
+  max-width: 760px;
+  border-radius: 999px;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(90deg, transparent, rgba(var(--ss-gold-rgb), 0.85) 50%, transparent);
+  box-shadow: 0 0 18px rgba(var(--ss-gold-rgb), 0.55);
+  opacity: 0.85;
+}
+
+/* moving highlight running along each streak */
+.ss-root .ss-gold::after {
+  content: "";
+  position: absolute;
+  inset: -2px 0;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, #fff6d8, transparent);
+  transform: translateX(-120%);
+  animation: ss-gold-run 7s ease-in-out infinite;
+}
+
+.ss-root .ss-gold--tl {
+  top: 4%;
+  left: -14vw;
+  transform: rotate(-38deg);
+  transform-origin: center;
+}
+
+.ss-root .ss-gold--tl.ss-gold--thin {
+  top: 9%;
+  left: -18vw;
+  height: 1px;
+  opacity: 0.5;
+}
+
+.ss-root .ss-gold--br {
+  bottom: 9%;
+  right: -12vw;
+  transform: rotate(-24deg);
+}
+
+.ss-root .ss-gold--br.ss-gold--thin {
+  bottom: 4%;
+  right: -16vw;
+  height: 1px;
+  opacity: 0.55;
+}
+
+.ss-root .ss-gold--thin::after { animation-delay: -3.5s; animation-duration: 9s; }
+.ss-root .ss-gold--br::after { animation-delay: -1.8s; }
+
+@keyframes ss-gold-run {
+  0%   { transform: translateX(-120%); }
+  60%  { transform: translateX(360%); }
+  100% { transform: translateX(360%); }
+}
+
+/* gentle breathing so the streaks feel alive even between runs */
+.ss-root .ss-gold--tl,
+.ss-root .ss-gold--br {
+  animation: ss-gold-breathe 6s ease-in-out infinite alternate;
+}
+
+@keyframes ss-gold-breathe {
+  from { opacity: 0.55; }
+  to   { opacity: 0.95; }
+}
+
+/* ---------- Shell / layout ---------- */
+
+.ss-root .ss-shell {
+  /* No z-index here on purpose: the car must blend with the page background. */
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 4vw, 48px) clamp(16px, 5vw, 80px);
+}
+
+.ss-root .ss-header,
+.ss-root .ss-main {
+  position: relative;
+  z-index: 2;
+}
+
+.ss-root .ss-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: clamp(24px, 5vh, 56px) 0;
+}
+
+.ss-root .ss-panel {
+  width: 100%;
+  max-width: min(680px, 44vw);
+}
+
+/* ---------- Header ---------- */
+
+.ss-root .ss-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  opacity: 0;
+  animation: ss-fade-down 0.9s var(--ss-ease-out) 0.1s forwards;
+}
+
+.ss-root .ss-brand {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+}
+
+.ss-root .ss-logo {
+  /* Original artwork shown as-is: no filters, so the gold/orange stays exact. */
+  /* Same size as on the Role Selection page (Tailwind h-14 = 56px). */
+  height: 56px;
+  width: auto;
+}
+
+.ss-root .ss-sep {
+  width: 1px;
+  align-self: stretch;
+  min-height: 44px;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+}
+
+.ss-root .ss-title {
+  font-weight: 700;
+  font-size: clamp(1.4rem, 2.4vw, 2.1rem);
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.ss-root .ss-tagline {
+  text-align: right;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.85);
+  padding-top: 6px;
+}
+
+.ss-root .ss-tagline::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 2px;
+  margin: 10px 0 0 auto;
+  border-radius: 2px;
+  background: var(--ss-gold);
+  box-shadow: 0 0 8px rgba(var(--ss-gold-rgb), 0.6);
+}
+
+@keyframes ss-fade-down {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Content entrance ---------- */
+
+.ss-root .ss-reveal {
+  opacity: 0;
+  animation: ss-fade-up 0.8s var(--ss-ease-out) forwards;
+  animation-delay: var(--ss-delay, 0s);
+}
+
+@keyframes ss-fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Heading ---------- */
+
+.ss-root .ss-heading {
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: -0.005em;
+}
+
+.ss-root .ss-heading-rule {
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin: 14px 0 28px;
+  border-radius: 2px;
+  background: var(--ss-gold);
+  box-shadow: 0 0 10px rgba(var(--ss-gold-rgb), 0.55);
+}
+
+/* ---------- Shop cards (glassmorphism) ---------- */
+
+.ss-root .ss-shop {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition:
+    transform 0.3s var(--ss-ease-out),
+    box-shadow 0.3s ease,
+    border-color 0.25s ease,
+    background 0.3s ease;
+}
+
+.ss-root .ss-shop:hover,
+.ss-root .ss-shop:focus-visible {
+  transform: translateY(-5px);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.09) 100%);
+  border-color: rgba(255, 255, 255, 0.38);
+  box-shadow:
+    0 20px 40px -12px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.ss-root .ss-shop:focus-visible {
+  outline: none;
+  border-color: rgba(var(--ss-blue-rgb), 0.8);
+}
+
+.ss-root .ss-shop[data-selected="true"] {
+  background: linear-gradient(135deg, rgba(var(--ss-blue-rgb), 0.28) 0%, rgba(var(--ss-blue-rgb), 0.1) 100%);
+  border-color: rgba(var(--ss-blue-rgb), 0.95);
+  box-shadow:
+    0 0 0 3px rgba(var(--ss-blue-rgb), 0.25),
+    0 18px 36px -14px rgba(var(--ss-blue-rgb), 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.ss-root .ss-shop-icon {
+  color: #ffffff;
+  transition: color 0.25s ease;
+}
+
+.ss-root .ss-shop[data-selected="true"] .ss-shop-icon {
+  color: #5cb2ff;
+}
+
+.ss-root .ss-shop-name {
+  color: #ffffff;
+}
+
+.ss-root .ss-shop-location {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ---------- Link back to the public website ---------- */
+
+.ss-root .ss-back-link {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.7);
+  transition: color 0.2s ease;
+}
+
+.ss-root .ss-back-link:hover,
+.ss-root .ss-back-link:focus-visible {
+  color: var(--ss-gold);
+}
+
+/* ---------- Continue button ---------- */
+
+.ss-root .ss-continue {
+  min-width: 260px;
+  height: 52px;
+  padding: 0 28px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(180deg, #2a8fff 0%, var(--ss-blue) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 10px 26px -8px rgba(var(--ss-blue-rgb), 0.75),
+    0 0 40px -10px rgba(var(--ss-blue-rgb), 0.6);
+  transition:
+    transform 0.25s var(--ss-ease-out),
+    box-shadow 0.3s ease,
+    filter 0.25s ease;
+}
+
+.ss-root .ss-continue .ss-arrow {
+  transition: transform 0.25s var(--ss-ease-out);
+}
+
+.ss-root .ss-continue:not(:disabled):hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow:
+    0 14px 32px -8px rgba(var(--ss-blue-rgb), 0.9),
+    0 0 60px -6px rgba(var(--ss-blue-rgb), 0.75);
+}
+
+.ss-root .ss-continue:not(:disabled):hover .ss-arrow {
+  transform: translateX(4px);
+}
+
+.ss-root .ss-continue:not(:disabled):active {
+  transform: translateY(0);
+}
+
+.ss-root .ss-continue:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.ss-root .ss-continue:disabled {
+  opacity: 0.7;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ---------- Showroom background (image with the car on the right) ---------- */
+
+/*
+ * .ss-bg-inner reproduces `background-size: cover; background-position: right`
+ * with a real box of the image's own aspect ratio, so the headlight glows can be
+ * pinned to the lamps in % and stay aligned at every viewport size.
+ */
+.ss-root .ss-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ss-root .ss-bg-inner {
+  position: absolute;
+  top: 50%;
+  /* On mid-size desktops nudge the car right so it clears the shop cards. */
+  right: calc(-1 * clamp(0px, (1500px - 100vw) * 0.5, 140px));
+  width: max(100vw, calc(100vh * 1842 / 854));
+  aspect-ratio: 1842 / 854;
+  transform: translateY(-50%);
+}
+
+.ss-root .ss-bg-inner > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  animation: ss-bg-in 1.6s var(--ss-ease-out) 0.1s forwards;
+}
+
+/* the car (and whole showroom) eases in from the right */
+@keyframes ss-bg-in {
+  from { opacity: 0; transform: translateX(4%); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Banner copy of the car for tablet/mobile; hidden on desktop. */
+.ss-root .ss-car {
+  display: none;
+}
+
+/* ---------- Headlight glow (shared by desktop bg and mobile banner) ---------- */
+
+.ss-root .ss-beam {
+  position: absolute;
+  z-index: 2;
+  top: 51%;
+  width: 7%;
+  aspect-ratio: 1.6 / 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(225, 248, 255, 0.95), rgba(var(--ss-headlight-rgb), 0.6) 40%, transparent 100%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: ss-headlight 3.4s ease-in-out 1.8s infinite alternate;
+}
+
+/* main headlight (right) and near-side lamp by the grille (left) */
+.ss-root .ss-beam--r { left: 88.5%; }
+.ss-root .ss-beam--l { left: 61.9%; top: 49.8%; width: 4.5%; animation-delay: 2.1s; }
+
+/* soft wide halo around the main headlight */
+.ss-root .ss-beam--halo {
+  left: 87%;
+  width: 18%;
+  aspect-ratio: 2.4 / 1;
+  background: radial-gradient(closest-side, rgba(var(--ss-headlight-rgb), 0.35), transparent 100%);
+  animation-delay: 1.95s;
+}
+
+@keyframes ss-headlight {
+  from { opacity: 0.3; }
+  to   { opacity: 0.85; }
+}
+
+/* ---------- Tablet & mobile ---------- */
+
+@media (max-width: 1179px) {
+  /* Portrait screens would only show the car behind the text, so the full
+   * background becomes a plain navy page and the car moves into a banner. */
+  .ss-root .ss-bg {
+    display: none;
+  }
+  .ss-root .ss-car {
+    display: block;
+    position: relative;
+    z-index: 1;
+    width: calc(100% + 2 * clamp(16px, 5vw, 80px));
+    margin: 4px calc(-1 * clamp(16px, 5vw, 80px)) 8px;
+    pointer-events: none;
+  }
+  .ss-root .ss-car-inner {
+    position: relative;
+    aspect-ratio: 1.4 / 1;
+    max-height: 46vh;
+    margin-left: auto;
+    opacity: 0;
+    animation: ss-bg-in 1.5s var(--ss-ease-out) 0.25s forwards;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, #000 18%),
+      linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0%, #000 18%),
+      linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 100%);
+    mask-composite: intersect;
+  }
+  .ss-root .ss-car-inner > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 90% 50%;
+  }
+  /* lamp positions re-mapped for the 1.4:1 cover crop at 90% x */
+  .ss-root .ss-car .ss-beam--r { left: 87.7%; width: 10%; }
+  .ss-root .ss-car .ss-beam--l { left: 46.7%; width: 7%; }
+  .ss-root .ss-car .ss-beam--halo { left: 85.5%; width: 28%; }
+  .ss-root .ss-main {
+    align-items: flex-start;
+    padding-top: 0;
+  }
+  .ss-root .ss-panel {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 639px) {
+  .ss-root .ss-header {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .ss-root .ss-tagline {
+    text-align: left;
+    padding-top: 0;
+  }
+  .ss-root .ss-tagline::after {
+    display: none;
+  }
+  .ss-root .ss-title {
+    white-space: normal;
+  }
+  .ss-root .ss-gold {
+    width: 80vw;
+  }
+  .ss-root .ss-continue {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* ---------- Reduced motion: everything static and visible ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-root .ss-header,
+  .ss-root .ss-reveal,
+  .ss-root .ss-car-inner,
+  .ss-root .ss-bg-inner > img,
+  .ss-root .ss-gold,
+  .ss-root .ss-gold::after,
+  .ss-root .ss-beam {
+    animation: none;
+  }
+  .ss-root .ss-header,
+  .ss-root .ss-reveal,
+  .ss-root .ss-car-inner,
+  .ss-root .ss-bg-inner > img {
+    opacity: 1;
+    transform: none;
+  }
+  .ss-root .ss-beam { opacity: 0.7; }
+  .ss-root .ss-gold::after { display: none; }
+  .ss-root .ss-shop,
+  .ss-root .ss-continue,
+  .ss-root .ss-continue .ss-arrow {
+    transition: none;
+  }
+  .ss-root .ss-shop:hover,
+  .ss-root .ss-shop:focus-visible,
+  .ss-root .ss-continue:not(:disabled):hover,
+  .ss-root .ss-continue:not(:disabled):hover .ss-arrow {
+    transform: none;
+  }
+}
