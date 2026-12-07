@@ -1,46 +1,28 @@
-# AutoCRM
+# Mauli Car World — website
 
-## Deploying a production build
+The public storefront. Static site (Vite + React); no server or database of its own.
 
-### 1. Local terminal (your Mac)
+Products and categories come from the live CRM's public feed
+(`/api/public/website/*` on https://crm.maulicardecor.com). Staff choose which
+products appear from the CRM's Website Products page. "Login" links go to the CRM.
 
-Open a terminal in the repository root. Do not SSH yet. Build the client and
-server bundle:
+Business details (name, phone, WhatsApp, locations) live in `client/src/config/business.ts`.
 
-```bash
-npm run build
-```
-
-From that same local terminal, upload the assets first, then the HTML entry
-point and server bundle. Replace `<SSH_USER>` and `<SERVER_HOST>` with the
-deployment SSH credentials.
+## Develop
 
 ```bash
-scp -r ./dist/public/assets <SSH_USER>@<SERVER_HOST>:/var/www/AutoCarV12/dist/public/
-scp ./dist/public/index.html <SSH_USER>@<SERVER_HOST>:/var/www/AutoCarV12/dist/public/index.html
-scp ./dist/index.js <SSH_USER>@<SERVER_HOST>:/var/www/AutoCarV12/dist/index.js
+npm install
+npm run dev
 ```
 
-### 2. Server terminal (SSH session)
+Set `VITE_CRM_URL` (e.g. in `.env`) to point at a different CRM instance.
 
-After the uploads finish, SSH into the server from the local terminal:
+## Deploy (Coolify)
 
-```bash
-ssh <SSH_USER>@<SERVER_HOST>
-```
+1. New Resource → Public/Private Repository → pick this repo and branch.
+2. Build Pack: **Dockerfile**. Ports Exposes: **80**.
+3. Optional: add `VITE_CRM_URL` and tick **Build Variable** (it is baked in at build time).
+   Leave it unset to use https://crm.maulicardecor.com.
+4. Set the domain (e.g. `https://maulicardecor.com`) and Deploy.
 
-Once the prompt changes to the server (for example, `[root@server ~]#`), run:
-
-```bash
-pm2 restart autocarv7
-```
-
-### 3. Local terminal (your Mac)
-
-Back in a local terminal, verify that the live domain returns the current
-bundle name:
-
-```bash
-grep -o 'index-[^"]*\.js' dist/public/index.html
-curl -sL https://crm.maulicardecor.com | grep -o 'index-[^"]*\.js'
-```
+The image builds the site with Node and serves `dist/` with nginx (`nginx.conf`).

@@ -75,3 +75,6 @@ export function formatPhone(raw: string): string {
   if (d.length === 12 && d.startsWith('91')) return `+91 ${d.slice(2, 7)} ${d.slice(7)}`;
   return d ? `+${d}` : '';
 }
+
+/** The live CRM: serves the public product feed and staff login. Override with VITE_CRM_URL. */
+export const crmUrl = (import.meta.env.VITE_CRM_URL || 'https://crm.maulicardecor.com').replace(/\/$/, '');

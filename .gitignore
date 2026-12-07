@@ -1,11 +1,5 @@
 node_modules
 dist
 .DS_Store
-server/public
-vite.config.ts.*
-*.tar.gz
 .env
-.env.local-mirror
-.mirror/
-LOCAL_CREDS.md
-secrets_deployment.md
+*.tar.gz

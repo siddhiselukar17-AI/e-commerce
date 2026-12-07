@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { Link } from 'wouter';
 import { useQuery } from '@tanstack/react-query';
 import {
   ArrowRight,
@@ -29,7 +28,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { business, formatPhone } from '@/config/business';
+import { business, crmUrl, formatPhone } from '@/config/business';
 import logoImage from '@assets/image_1760164042662.png';
 import heroImage from '@assets/select-shop-bg.jpg';
 import workshopImage from '@assets/bg_1761112040031.jpg';
@@ -140,7 +139,7 @@ function useScrollReveal(deps: unknown[]) {
 }
 
 async function fetchJson<T>(url: string): Promise<T> {
-  const res = await fetch(url, { credentials: 'omit' });
+  const res = await fetch(crmUrl + url, { credentials: 'omit' });
   if (!res.ok) throw new Error(`Request failed (${res.status})`);
   return res.json();
 }
@@ -278,9 +277,9 @@ export default function Landing() {
           </nav>
 
           <div className="lp-nav-actions">
-            <Link href="/select-shop" className="lp-btn lp-btn-primary lp-btn-sm" data-testid="link-crm-login">
+            <a href={`${crmUrl}/select-shop`} className="lp-btn lp-btn-primary lp-btn-sm" data-testid="link-crm-login">
               Login
-            </Link>
+            </a>
             <button
               type="button"
               className="lp-menu-toggle"
@@ -609,7 +608,7 @@ export default function Landing() {
               {business.email && <li><a href={`mailto:${business.email}`}>{business.email}</a></li>}
               {business.hours && <li>{business.hours}</li>}
               <li><a href="#contact">Send an enquiry</a></li>
-              <li><Link href="/select-shop">Staff login</Link></li>
+              <li><a href={`${crmUrl}/select-shop`}>Staff login</a></li>
             </ul>
           </div>
         </div>
